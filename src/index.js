@@ -35,7 +35,10 @@ export default {
 		// Check origin for ALL requests including OPTIONS
 		const origin = request.headers.get('Origin');
 		const referer = request.headers.get('Referer');
-		
+
+		// Determine the actual origin to use
+		let actualOrigin = null;
+
 		// Check Origin header first (more reliable)
 		if (origin) {
 			if (!isOriginAllowed(origin)) {
@@ -44,6 +47,7 @@ export default {
 					headers: { 'Content-Type': 'text/plain' }
 				});
 			}
+			actualOrigin = origin;
 		}
 		// Fallback to Referer header if Origin is not present
 		else if (referer) {
@@ -56,6 +60,7 @@ export default {
 						headers: { 'Content-Type': 'text/plain' }
 					});
 				}
+				actualOrigin = refererOrigin;
 			} catch (e) {
 				return new Response('Forbidden: Invalid referer format', { 
 					status: 403,
