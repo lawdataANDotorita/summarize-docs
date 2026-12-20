@@ -172,7 +172,8 @@ export default {
 			async start(controller) {
 				try {
 					const chatCompletion = await oOpenAi.chat.completions.create({
-						model: "gpt-4.1-mini",
+						model: "gpt-6-luna",
+						reasoning_effort: "none",
 						messages: messagesForOpenAI,
 						temperature: 0,
 						presence_penalty: 0,
